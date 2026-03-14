@@ -644,7 +644,10 @@ ScanJob::Private::openSession()
     }
     std::string devName = mpScanner->stableUniqueName();
 
-    if (devName.find("Brother DCP-7065DN") != std::string::npos) {
+    if (
+      devName.find("Brother DCP-7065DN") != std::string::npos &&
+      opt[SANE_NAME_SCAN_SOURCE].value() == "FlatBed"
+    ){
         constexpr double topOffsetMM = 65.0;
         top -= topOffsetMM;
         bottom -= topOffsetMM;
