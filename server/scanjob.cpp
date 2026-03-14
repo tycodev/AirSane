@@ -642,6 +642,14 @@ ScanJob::Private::openSession()
       default:
         ok = false;
     }
+    std::string devName = mpScanner->stableUniqueName();
+
+    if (devName.find("Brother DCP-7065DN") != std::string::npos) {
+        constexpr double topOffsetMM = 65.0;
+        top -= topOffsetMM;
+        bottom -= topOffsetMM;
+    }
+
     for (auto p : { &left, &right, &top, &bottom })
       *p = ::floor(*p + 0.5);
     opt[SANE_NAME_SCAN_TL_X] = left;
